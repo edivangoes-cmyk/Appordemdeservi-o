@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>InfoTech Assistec | Gestão Profissional de Assistência Técnica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ANIMAÇÃO E FUNDO CIRCUITO AVANÇADO */
+        :root {
+            --primary: #0aff5e;
+            --primary-dark: #06c44a;
+            --primary-glow: rgba(10, 255, 94, 0.4);
+            --dark-bg: #030a05;
+            --card-bg: rgba(18, 25, 20, 0.92);
+            --border-tech: #1e3a2a;
+            --text-light: #eef5ef;
+            --text-muted: #b0cfb5;
+            --accent-gold: #ffd966;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Rajdhani', system-ui, -apple-system, 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            min-height: 100vh;
+            padding: 24px 16px;
+            position: relative;
+            color: #dadada;
+        }
+
+        /* FUNDO PCB (PLACA DE CIRCUITO) DINÂMICO */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, rgba(10, 255, 94, 0.08) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(10, 255, 94, 0.08) 1px, transparent 1px),
+                repeating-linear-gradient(45deg, rgba(10, 200, 80, 0.05) 0px, rgba(10, 200, 80, 0.05) 2px, transparent 2px, transparent 8px),
+                radial-gradient(circle at 25% 40%, rgba(0, 255, 100, 0.1) 0%, transparent 30%);
+            background-size: 40px 40px, 40px 40px, 20px 20px, 100% 100%;
+            pointer-events: none;
+            z-index: 0;
+            animation: slowDrift 120s linear infinite;
+        }
+
+        /* elementos de circuito (traços decorativos) */
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 280px;
+            height: 180px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><path fill="none" stroke="%230aff5e" stroke-width="0.8" opacity="0.2" d="M20,40 L45,40 L55,25 L85,25 L95,40 L130,40 M150,30 L170,30 L175,45 L175,80 M35,85 L55,85 L68,100 L110,100 L125,85 L155,85 M165,95 L165,105 L185,105"/><circle cx="20" cy="40" r="3" stroke="%230aff5e" fill="none" opacity="0.3"/><circle cx="130" cy="40" r="2.5" stroke="%230aff5e" fill="none" opacity="0.3"/><circle cx="155" cy="85" r="2" stroke="%230aff5e" fill="none" opacity="0.4"/></svg>') no-repeat;
+            background-size: contain;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        @keyframes slowDrift {
+            0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+            100% { background-position: 80px 80px, -80px -80px, 40px 40px, 0 0; }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(3px);
+            border-radius: 32px;
+            border: 1px solid rgba(10, 255, 94, 0.4);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 20px rgba(10, 255, 94, 0.2);
+            padding: 28px 32px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.2s;
+        }
+
+        /* header high-tech */
+        .company-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        .company-header::after {
+            content: "⚡ SERVICE PROFESSIONAL ⚡";
+            position: absolute;
+            bottom: -12px;
+            right: 20px;
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            background: #0c1e12;
+            padding: 0 12px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(10,255,94,0.3);
+        }
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), #baff80);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .company-info {
+            font-size: 0.85rem;
+            color: #b8e4c2;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 12px;
+        }
+
+        /* seções estilo placa */
+        .section-title {
+            background: rgba(10, 255, 94, 0.12);
+            border-left: 6px solid var(--primary);
+            padding: 10px 18px;
+            margin: 28px 0 18px 0;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+            backdrop-filter: blur(2px);
+            border-radius: 0 40px 40px 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #c5f5cf;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 14px;
+            background: #0f1912;
+            border: 1px solid #2a5039;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            color: #edfff2;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 12px rgba(10, 255, 94, 0.3);
+            background: #0b1410;
+        }
+
+        /* checklist moderno */
+        .checklist-wrapper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid #2d4937;
+            border-radius: 24px;
+            padding: 20px;
+            backdrop-filter: blur(3px);
+        }
+
+        .category-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 4px 0;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .check-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            margin: 0;
+            cursor: pointer;
+        }
+        .check-item:hover {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        /* garantia */
+        .warranty-terms {
+            background: #0c1610e0;
+            border-left: 5px solid var(--primary);
+            font-size: 0.75rem;
+            line-height: 1.45;
+            padding: 16px 20px;
+            border-radius: 24px;
+            color: #ccebd4;
+            box-shadow: inset 0 0 6px #00000030, 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .warranty-terms ol {
+            padding-left: 1.5rem;
+        }
+        .warranty-terms li strong {
+            color: #a0ffb5;
+        }
+
+        .signature-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 32px 0 15px;
+            text-align: center;
+        }
+        .sig-pad {
+            border-bottom: 2px dashed var(--primary);
+            height: 58px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 0 0 12px 12px;
+            transition: 0.2s;
+        }
+        .sig-label {
+            font-size: 0.7rem;
+            margin-top: 8px;
+            font-weight: 600;
+            color: #9ddbab;
+            letter-spacing: 1px;
+        }
+
+        /* botoes com estilo cyber */
+        .actions {
+            margin: 35px 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .btn {
+            flex: 1;
+            padding: 14px 10px;
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            background: #1f2a22;
+            color: white;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(10,255,94,0.4);
+        }
+        .btn-save { background: linear-gradient(95deg, #0a6b2e, var(--primary-dark)); box-shadow: 0 4px 12px rgba(0,200,0,0.2);}
+        .btn-print { background: #2c3e2f; border-color: #95b89b;}
+        .btn-new { background: #142010; border-color: #4e805b;}
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(10, 255, 94, 0.3);
+        }
+
+        /* tabela histórica */
+        .history-section {
+            margin-top: 45px;
+            border-top: 1px solid #2c4233;
+            padding-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        th {
+            background: #0b2f1c;
+            color: var(--primary);
+            padding: 12px 8px;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px 6px;
+            border-bottom: 1px solid #2b493a;
+            color: #d4f2de;
+        }
+        .delete-history-btn {
+            background: none;
+            border: 1px solid #4f6b58;
+            color: #c0e0cb;
+            padding: 6px 15px;
+            border-radius: 60px;
+            margin-top: 16px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .delete-history-btn:hover {
+            background: #560e0e;
+            border-color: #ff716a;
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 18px; }
+            .checklist-wrapper { grid-template-columns: 1fr; gap: 12px; }
+            .grid { grid-template-columns: 1fr; }
+            .signature-area { flex-direction: column; grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body::before, body::after { display: none; }
+            body { background: white; padding: 0; }
+            .container { background: white; border: none; box-shadow: none; margin: 0; border-radius: 0; backdrop-filter: none; padding: 12px; color: black; }
+            .company-header .logo { color: #1a4d2a; -webkit-text-fill-color: #1a4d2a; background: none; }
+            .section-title { background: #ddd; color: #0f2c1a; border-left-color: #2a7f3e;}
+            .btn, .history-section, .delete-history-btn, .actions { display: none !important; }
+            input, textarea, .sig-pad { border-color: #aaa; color: black; background: #f9f9f9;}
+            .checklist-wrapper { background: #fff; border: 1px solid #aaa;}
+            .warranty-terms { background: #f4f4f4; color: #111; border-left-color: #2c7a4a; }
+            .company-header::after { display: none; }
+            label { color: #1e4a2e; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="company-header">
+        <div class="logo">InfoTech <span>Assistec</span></div>
+        <div class="company-info">
+            <span>🔧 CNPJ: 64.708.372/0001-50</span>
+            <span>📞 (74) 99118-8991</span>
+            <span>📍 Tv. Beira Rio, Centro - Sento Sé - BA</span>
+            <span>⚡ Laudo Técnico Garantido</span>
+        </div>
+    </div>
+
+    <form id="osForm">
+        <div class="grid">
+            <div class="form-group"><label>🔢 Nº ORDEM DE SERVIÇO</label><input type="text" id="osNum" placeholder="EX: 2401-OS" required></div>
+            <div class="form-group"><label>📅 DATA DE ENTRADA</label><input type="date" id="dataInput"></div>
+        </div>
+
+        <div class="section-title"><span>👤 CLIENTE E CONTATO</span></div>
+        <div class="grid">
+            <div class="form-group" style="grid-column: span 2;"><label>NOME COMPLETO / RAZÃO SOCIAL</label><input type="text" id="nomeCliente" class="data-field" placeholder="Ex: João Carlos Silva"></div>
+            <div class="form-group"><label>📱 WHATSAPP / TELEFONE</label><input type="tel" id="whatsapp" class="data-field" placeholder="(74) 98888-7777"></div>
+            <div class="form-group"><label>🆔 CPF / RG / CNPJ</label><input type="text" id="cpf" class="data-field" placeholder="***.***.***-**"></div>
+        </div>
+
+        <div class="section-title">📱 DETALHES DO EQUIPAMENTO</div>
+        <div class="grid">
+            <div class="form-group"><label>APARELHO / MODELO</label><input type="text" id="modelo" class="data-field" placeholder="iPhone 14 Pro, Samsung S23, Notebook Dell..."></div>
+            <div class="form-group"><label>IMEI / SERIAL / PATRIMÔNIO</label><input type="text" id="imei" class="data-field" placeholder="Identificador único"></div>
+            <div class="form-group" style="grid-column: span 2;"><label>⚠️ DEFEITO / DIAGNÓSTICO INICIAL</label><textarea id="defeito" rows="2" class="data-field" placeholder="Descreva falhas, sintomas, avarias perceptíveis..."></textarea></div>
+        </div>
+
+        <div class="section-title">✅ CHECKLIST TÉCNICO DE TESTES</div>
+        <div class="checklist-wrapper">
+            <div class="checklist-category">
+                <div class="category-label">🎛️ DISPLAY / TOUCH</div>
+                <label class="check-item"><input type="checkbox" class="check-input"> Toque sensível / Multitouch</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> Display sem manchas / pixel</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> Vidro / Carcaça integridade</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> Selo líquido / lacres</label>
+            </div>
+            <div class="checklist-category">
+                <div class="category-label">🌐 CONECTIVIDADE</div>
+                <label class="check-item"><input type="checkbox" class="check-input"> Wi-Fi / Bluetooth</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> Sinal rede / chamadas</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> Carregamento / conector</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> GPS / NFC</label>
+            </div>
+            <div class="checklist-category">
+                <div class="category-label">🔊 MULTIMÍDIA / SENSORES</div>
+                <label class="check-item"><input type="checkbox" class="check-input"> Câmeras frontal/traseira</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> Microfone / gravação</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> Alto-falante / audio p2</label>
+                <label class="check-item"><input type="checkbox" class="check-input"> Sensores / giroscópio</label>
+            </div>
+        </div>
+
+        <div class="section-title">📜 TERMOS DE GARANTIA E RESPONSABILIDADE</div>
+        <div class="warranty-terms">
+            <ol>
+                <li><strong>Garantia contratual:</strong> 90 dias para serviços executados e componentes originais instalados (Lei 8.078/90).</li>
+                <li><strong>Exclusões:</strong> Danos por oxidação, queda, líquidos, violação do lacre, mau uso ou abertura por terceiros.</li>
+                <li><strong>Backup de dados:</strong> A empresa não se responsabiliza por perda de arquivos — recomendamos backup completo.</li>
+                <li><strong>Abandono:</strong> Após 90 dias da notificação de conclusão, o aparelho será considerado desistido para custeio de armazenagem.</li>
+            </ol>
+            <div style="font-size:0.7rem; margin-top:8px;">✔️ Ao assinar, declaro ciência das condições e autorizo os reparos orçados.</div>
+        </div>
+
+        <div class="section-title">💰 ORÇAMENTO DE SERVIÇOS</div>
+        <div class="grid">
+            <div class="form-group"><label>VALOR TOTAL (R$)</label><input type="number" id="valor" class="data-field" step="0.01" placeholder="Ex: 249,90"></div>
+            <div class="form-group"><label>👨‍🔧 TÉCNICO RESPONSÁVEL</label><input type="text" id="tecnico" class="data-field" placeholder="Credenciado Assistec"></div>
+        </div>
+
+        <div class="signature-area">
+            <div><div class="sig-pad"></div><div class="sig-label">🔧 Assinatura do Técnico / Carimbo</div></div>
+            <div><div class="sig-pad"></div><div class="sig-label">📄 Assinatura do Cliente / Autorização</div></div>
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn btn-save" onclick="salvarDados()">💾 SALVAR & HISTÓRICO</button>
+            <button type="button" class="btn btn-print" onclick="window.print()">🖨️ IMPRIMIR OS</button>
+            <button type="button" class="btn btn-new" onclick="imprimirELimpar()">✨ NOVO ATENDIMENTO</button>
+        </div>
+    </form>
+
+    <div class="history-section">
+        <div class="section-title">🗂️ ÚLTIMAS ORDENS DE SERVIÇO</div>
+        <table id="historyTable">
+            <thead><tr><th>Nº OS</th><th>Data</th><th>Cliente</th><th>Equipamento</th><th>Valor</th></tr></thead>
+            <tbody id="historyBody"><tr><td colspan="5" style="text-align:center;">Carregando histórico...</td></tr></tbody>
+        </table>
+        <button type="button" class="delete-history-btn" onclick="limparBanco()">🗑️ LIMPAR HISTÓRICO LOCAL</button>
+    </div>
+</div>
+
+<script>
+    // data atual automática
+    const dataInput = document.getElementById('dataInput');
+    if(dataInput) {
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+        const dia = String(hoje.getDate()).padStart(2, '0');
+        dataInput.value = `${ano}-${mes}-${dia}`;
+    }
+
+    // carrega o histórico do localStorage
+    function carregarHistorico() {
+        const tbody = document.getElementById('historyBody');
+        if(!tbody) return;
+        let historico = JSON.parse(localStorage.getItem('infotech_history_pro')) || [];
+        tbody.innerHTML = "";
+        if(historico.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">📭 Nenhuma OS registrada ainda</td></tr>';
+            return;
+        }
+        historico.slice().reverse().slice(0, 12).forEach(os => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerHTML = `<strong style="color:#b8ffc4;">${escapeHtml(os.osNum) || '---'}</strong>`;
+            let dataFormatada = os.data || '';
+            if(dataFormatada && dataFormatada.includes('-')) {
+                const partes = dataFormatada.split('-');
+                if(partes.length === 3) dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
+            }
+            row.insertCell(1).innerText = dataFormatada;
+            row.insertCell(2).innerText = escapeHtml(os.cliente) || '---';
+            row.insertCell(3).innerText = escapeHtml(os.modelo) || '---';
+            let valorMonetario = os.valor ? `R$ ${parseFloat(os.valor).toFixed(2).replace('.', ',')}` : 'R$ 0,00';
+            row.insertCell(4).innerHTML = `<span style="font-weight:600;color:#e9ffb4;">${valorMonetario}</span>`;
+        });
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function salvarDados() {
+        const osNum = document.getElementById('osNum').value.trim();
+        const nomeCliente = document.getElementById('nomeCliente').value.trim();
+        if(!osNum || !nomeCliente) {
+            alert("⚠️ SISTEMA: Número da OS e Nome do Cliente são obrigatórios!");
+            return false;
+        }
+
+        const modelo = document.getElementById('modelo').value.trim() || "Não informado";
+        const valor = document.getElementById('valor').value || "0";
+        const dataEntrada = document.getElementById('dataInput').value;
+        const whatsapp = document.getElementById('whatsapp').value;
+        const cpf = document.getElementById('cpf').value;
+        const imei = document.getElementById('imei').value;
+        const defeito = document.getElementById('defeito').value;
+        const tecnico = document.getElementById('tecnico').value;
+
+        // capturar checklist parcial (opcional, apenas para debug, não obrigatório mas guardamos opcional)
+        const checkItems = Array.from(document.querySelectorAll('.check-input')).map(ch => ch.checked ? ch.parentElement.innerText.trim() : null).filter(v=>v);
+        
+        const osData = {
+            osNum: osNum,
+            data: dataEntrada,
+            cliente: nomeCliente,
+            modelo: modelo,
+            valor: valor,
+            whatsapp: whatsapp,
+            cpf: cpf,
+            imei: imei,
+            defeito: defeito,
+            tecnico: tecnico,
+            checklistResumo: checkItems.slice(0,5),
+            timestamp: new Date().toISOString()
+        };
+
+        let historico = JSON.parse(localStorage.getItem('infotech_history_pro')) || [];
+        historico.push(osData);
+        localStorage.setItem('infotech_history_pro', JSON.stringify(historico));
+        carregarHistorico();
+        return true;
+    }
+
+    function imprimirELimpar() {
+        if(salvarDados()) {
+            window.print();
+            setTimeout(() => {
+                if(confirm("🔄 Dados impressos. Deseja iniciar um novo formulário?")) {
+                    // limpa todos os campos padrão mais checklist
+                    document.querySelectorAll('.data-field').forEach(campo => {
+                        if(campo.tagName === 'INPUT' || campo.tagName === 'TEXTAREA') {
+                            campo.value = "";
+                        }
+                    });
+                    document.querySelectorAll('.check-input').forEach(ch => ch.checked = false);
+                    document.getElementById('osNum').value = "";
+                    // reaplica data atual
+                    const hoje = new Date();
+                    const ano = hoje.getFullYear();
+                    const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+                    const dia = String(hoje.getDate()).padStart(2, '0');
+                    document.getElementById('dataInput').value = `${ano}-${mes}-${dia}`;
+                    document.getElementById('nomeCliente').focus();
+                }
+            }, 500);
+        }
+    }
+
+    function limparBanco() {
+        if(confirm("⚠️ Atenção! Isso apagará permanentemente todo o histórico de OS's. Continuar?")) {
+            localStorage.removeItem('infotech_history_pro');
+            carregarHistorico();
+            alert("Histórico removido com sucesso.");
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        carregarHistorico();
+        // Adiciona mascara ou melhoria
+        const selectors = document.querySelectorAll('.btn-save, .btn-new, .btn-print');
+    });
+</script>
+</body>
+</html>
